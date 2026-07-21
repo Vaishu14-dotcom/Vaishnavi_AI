@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaishnaviAI - Clinical Health Intelligence Dashboard</title>
+    <meta name="description" content="State-of-the-art AI hospital dashboard with real-time vitals, symptom explorer, pharmacological guides, and wellness planning.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Living Medical Backdrop Canvas (ECG, Vitals, X-Rays) -->
+    <canvas id="living-code-canvas"></canvas>
+
+    <!-- Top Medical Disclaimer Banner -->
+    <div class="disclaimer-banner">
+        <div class="disclaimer-content">
+            <i data-lucide="alert-triangle" class="disclaimer-icon"></i>
+            <span><strong>CRITICAL HOSPITAL DISCLAIMER:</strong> VaishnaviAI is an AI-powered educational resource, NOT a replacement for professional clinical diagnosis. In case of an emergency, call your local medical emergency services (e.g., 911) immediately.</span>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation (Scroll Anchor Links) -->
+        <aside class="app-sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <div class="heart-container">
+                        <i data-lucide="heart" class="logo-icon pulsing-heart"></i>
+                        <span class="heart-glow-ring"></span>
+                    </div>
+                    <span>VaishnaviAI</span>
+                </div>
+                <span class="brand-tagline">Clinical Analytics & AI Triage</span>
+                <div class="ecg-line-container">
+                    <div class="ecg-line"></div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard-section" class="nav-btn active" data-sec="dashboard-section">
+                    <i data-lucide="activity"></i>
+                    <span>Hospital Dashboard</span>
+                </a>
+                <a href="#symptoms-section" class="nav-btn" data-sec="symptoms-section">
+                    <i data-lucide="stethoscope"></i>
+                    <span>Symptom Explainer</span>
+                </a>
+                <a href="#medicines-section" class="nav-btn" data-sec="medicines-section">
+                    <i data-lucide="pill"></i>
+                    <span>Medicines Explorer</span>
+                </a>
+                <a href="#chat-section" class="nav-btn" data-sec="chat-section">
+                    <i data-lucide="message-square"></i>
+                    <span>Wellness Q&A Chat</span>
+                </a>
+                <a href="#preventive-section" class="nav-btn" data-sec="preventive-section">
+                    <i data-lucide="shield-check"></i>
+                    <span>Preventive Care</span>
+                </a>
+                <a href="#quiz-section" class="nav-btn" data-sec="quiz-section">
+                    <i data-lucide="award"></i>
+                    <span>Interactive Quiz</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>Hospital Mainframe Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Scrollable Main Content -->
+        <main class="app-content-scroll">
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="scroll-section">
+                <div class="view-header">
+                    <h1>Clinical Health Dashboard</h1>
+                    <p class="view-subtitle">Real-time hospital intelligence monitors and generative wellness diagnostics.</p>
+                </div>
+
+                <!-- Live Vitals Monitors -->
+                <div class="vitals-monitor-grid">
+                    <div class="vital-card card-cyan">
+                        <div class="vital-header">
+                            <i data-lucide="heart" class="vital-icon pulse-animation"></i>
+                            <span class="vital-title">Heart Rate</span>
+                        </div>
+                        <div class="vital-value-wrap">
+                            <span class="vital-value" id="live-hr">74</span>
+                            <span class="vital-unit">BPM</span>
+                        </div>
+                        <div class="vital-graph-wrap">
+                            <div class="vital-status-bar">NORMAL RANGE (60-100)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="vital-card card-emerald">
+                        <div class="vital-header">
+                            <i data-lucide="activity" class="vital-icon"></i>
+                            <span class="vital-title">Blood Pressure</span>
+                        </div>
+                        <div class="vital-value-wrap">
+                            <span class="vital-value" id="live-bp">118/76</span>
+                            <span class="vital-unit">mmHg</span>
+                        </div>
+                        <div class="vital-graph-wrap">
+                            <div class="vital-status-bar">OPTIMAL</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-card card-blue">
+                        <div class="vital-header">
+                            <i data-lucide="thermometer" class="vital-icon"></i>
+                            <span class="vital-title">Body Temp</span>
+                        </div>
+                        <div class="vital-value-wrap">
+                            <span class="vital-value">98.4</span>
+                            <span class="vital-unit">°F</span>
+                        </div>
+                        <div class="vital-graph-wrap">
+                            <div class="vital-status-bar">STABLE</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-card card-purple">
+                        <div class="vital-header">
+                            <i data-lucide="shield-check" class="vital-icon"></i>
+                            <span class="vital-title">SpO2 Oxygen</span>
+                        </div>
+                        <div class="vital-value-wrap">
+                            <span class="vital-value">99</span>
+                            <span class="vital-unit">%</span>
+                        </div>
+                        <div class="vital-graph-wrap">
+                            <div class="vital-status-bar">EXCELLENT</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intro Card -->
+                <div class="dashboard-card main-card smoking-glow">
+                    <div class="card-glow"></div>
+                    <div class="card-body">
+                        <h2>Generative Hospital Mainframe</h2>
+                        <p>VaishnaviAI compiles evidence-based clinical profiles, parses molecular structures of common medicines, evaluates physiological symptom indicators, and formats preventive care schedules. Scroll down to access the individual medical modules.</p>
+                        <div class="quick-disclaimer-box">
+                            <i data-lucide="shield-alert"></i>
+                            <div>
+                                <h4>Hospital System Disclaimer</h4>
+                                <p>This AI model is trained on global diagnostic registries. It provides terminology explanations and general wellness plans. Always verify prescription dosages with clinical doctors.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Symptom Explainer Section -->
+            <section id="symptoms-section" class="scroll-section">
+                <div class="view-header">
+                    <h1>Symptom Explainer</h1>
+                    <p class="view-subtitle">Enter symptom specifications below to check physiological context and clinical provider questions.</p>
+                </div>
+
+                <div class="workspace-grid">
+                    <!-- Form side -->
+                    <div class="workspace-panel form-panel">
+                        <div class="panel-header">
+                            <h3>Describe Symptoms</h3>
+                        </div>
+                        <form id="symptom-form" class="workspace-form">
+                            <div class="form-group">
+                                <label for="symptom-text">What symptoms are you experiencing?</label>
+                                <textarea id="symptom-text" placeholder="e.g., A dull headache behind my eyes accompanied by mild nausea..." required></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="symptom-duration">Duration</label>
+                                    <input type="text" id="symptom-duration" placeholder="e.g., 2 days, 3 weeks" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="symptom-severity">Severity Indicator</label>
+                                    <select id="symptom-severity" required>
+                                        <option value="" disabled selected>Select Severity</option>
+                                        <option value="Mild (Slight discomfort, manageable)">Mild (Slight discomfort)</option>
+                                        <option value="Moderate (Noticeably uncomfortable, affects work)">Moderate (Affects daily tasks)</option>
+                                        <option value="Severe (Disruptive, intense pain - call clinic)">Severe (Intense, highly disruptive)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="primary-btn">
+                                <i data-lucide="sparkles"></i>
+                                <span>Analyze Symptoms with GenAI</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Output side -->
+                    <div class="workspace-panel output-panel">
+                        <div class="panel-header">
+                            <h3>Symptom Insights</h3>
+                            <button id="clear-symptoms" class="icon-btn" title="Clear Response" style="display:none;">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+                        <div class="output-container" id="symptom-output-container">
+                            <div class="empty-state">
+                                <i data-lucide="help-circle" class="empty-icon"></i>
+                                <p>Submit the form to generate AI symptom explanations. The output will show possible medical systems involved and key doctor questions.</p>
+                            </div>
+                            <div class="loading-state" style="display: none;">
+                                <div class="spinner"></div>
+                                <p>VaishnaviAI is generating biological explanations... Please hold on.</p>
+                            </div>
+                            <div class="results-markdown markdown-body" id="symptom-results" style="display: none;">
+                                <!-- AI markdown response renders here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Medicines Explorer Section -->
+            <section id="medicines-section" class="scroll-section">
+                <div class="view-header">
+                    <h1>Medicines & Drug Safety Explorer</h1>
+                    <p class="view-subtitle">Query medicine interactions, chemical mechanisms, clinical precautions, and food warnings.</p>
+                </div>
+
+                <div class="workspace-grid">
+                    <!-- Form side -->
+                    <div class="workspace-panel form-panel">
+                        <div class="panel-header">
+                            <h3>Search / Query Medicine</h3>
+                        </div>
+                        <form id="medicine-form" class="workspace-form">
+                            <div class="form-group">
+                                <label for="medicine-query">Enter Medicine or Interaction Question</label>
+                                <textarea id="medicine-query" placeholder="e.g., Explain the mechanism of Metformin, or: Can I take Ibuprofen while taking Warfarin?" required></textarea>
+                            </div>
+                            
+                            <div class="quick-suggestions-pills">
+                                <span class="queries-label">Common Queries:</span>
+                                <button type="button" class="suggestion-pill">Metformin & Alcohol Interactions</button>
+                                <button type="button" class="suggestion-pill">How does Acetaminophen work?</button>
+                                <button type="button" class="suggestion-pill">Amoxicillin standard guidelines</button>
+                                <button type="button" class="suggestion-pill">Ibuprofen vs Aspirin safety</button>
+                            </div>
+                            
+                            <button type="submit" class="primary-btn crimson-btn">
+                                <i data-lucide="sparkles"></i>
+                                <span>Check Medicine with GenAI</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Output side -->
+                    <div class="workspace-panel output-panel">
+                        <div class="panel-header">
+                            <h3>Pharmacological Profiles</h3>
+                            <button id="clear-medicines" class="icon-btn" title="Clear Response" style="display:none;">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+                        <div class="output-container" id="medicine-output-container">
+                            <div class="empty-state">
+                                <i data-lucide="pill" class="empty-icon"></i>
+                                <p>Query a medicine above. VaishnaviAI will output chemical pathways, drug interactions, standard dosage warning flags, and side effects.</p>
+                            </div>
+                            <div class="loading-state" style="display: none;">
+                                <div class="spinner"></div>
+                                <p>VaishnaviAI is analyzing clinical pharmacology registries... Please hold on.</p>
+                            </div>
+                            <div class="results-markdown markdown-body" id="medicine-results" style="display: none;">
+                                <!-- AI markdown response renders here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Q&A Chat Section -->
+            <section id="chat-section" class="scroll-section">
+                <div class="view-header">
+                    <h1>Wellness Q&A Chat</h1>
+                    <p class="view-subtitle">Ask questions about diet, physical health, sleep hygiene, or how bodily systems function.</p>
+                </div>
+
+                <div class="chat-wrapper">
+                    <!-- Quick Suggestions -->
+                    <div class="quick-queries">
+                        <span class="queries-label">Quick Suggestions:</span>
+                        <button class="quick-query-btn">How can I improve sleep hygiene?</button>
+                        <button class="quick-query-btn">What are signs of dehydration?</button>
+                        <button class="quick-query-btn">What is a balanced diet?</button>
+                        <button class="quick-query-btn">Why is cardio exercise important?</button>
+                    </div>
+
+                    <!-- Chat Container -->
+                    <div class="chat-container">
+                        <div class="chat-log" id="chat-log">
+                            <!-- Welcome System Message -->
+                            <div class="chat-message system">
+                                <div class="message-icon"><i data-lucide="heart" class="logo-icon pulsing-heart"></i></div>
+                                <div class="message-bubble">
+                                    <p>Hello! I am VaishnaviAI. I can explain anatomical mechanisms, outline standard clinical definitions, suggest wellness habits, and detail drug mechanisms. How can I assist you today?</p>
+                                    <span class="disclaimer-mini">Remember: I do not provide diagnostic assessments or prescribe medications.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Input Box -->
+                        <form id="chat-form" class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Type your health-related question here..." required autocomplete="off">
+                            <button type="submit" class="send-btn" id="send-chat-btn">
+                                <i data-lucide="send"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Preventive Care Section -->
+            <section id="preventive-section" class="scroll-section">
+                <div class="view-header">
+                    <h1>Personalized Preventive Care Suggestor</h1>
+                    <p class="view-subtitle">Input your demographic details to receive structured guidance on vaccines, screenings, and lifestyle modifications.</p>
+                </div>
+
+                <div class="workspace-grid">
+                    <!-- Form side -->
+                    <div class="workspace-panel form-panel">
+                        <div class="panel-header">
+                            <h3>Health Profile</h3>
+                        </div>
+                        <form id="preventive-form" class="workspace-form">
+                            <div class="form-group">
+                                <label for="pref-age">Age Bracket</label>
+                                <select id="pref-age" required>
+                                    <option value="" disabled selected>Select Age Range</option>
+                                    <option value="Young Adult (18-29)">Young Adult (18-29)</option>
+                                    <option value="Adult (30-49)">Adult (30-49)</option>
+                                    <option value="Middle-Aged (50-64)">Middle-Aged (50-64)</option>
+                                    <option value="Senior (65+)">Senior (65+)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="pref-gender">Assigned Sex/Gender Focus</label>
+                                <select id="pref-gender" required>
+                                    <option value="" disabled selected>Select Biological Sex / Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Non-binary / General">General Wellness Focus</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pref-activity">Current Activity Level</label>
+                                <select id="pref-activity" required>
+                                    <option value="" disabled selected>Select Level</option>
+                                    <option value="Sedentary (Minimal exercise)">Sedentary (Desk job, minimal activity)</option>
+                                    <option value="Moderate (Light exercise 2-3x/week)">Moderate (Light exercise 2-3x/week)</option>
+                                    <option value="Active (Vigorous exercise 4-5x/week)">Active (Vigorous exercise 4-5x/week)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pref-goals">Primary Health & Wellness Goals</label>
+                                <input type="text" id="pref-goals" placeholder="e.g., Lower blood pressure, weight management, muscle gain, stress reduction" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pref-diet">Dietary Preferences / Restrictions</label>
+                                <input type="text" id="pref-diet" placeholder="e.g., Vegetarian, High Protein, Gluten-Free, No restrictions" required>
+                            </div>
+                            
+                            <button type="submit" class="primary-btn">
+                                <i data-lucide="shield-check"></i>
+                                <span>Generate Preventive Plan</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Output side -->
+                    <div class="workspace-panel output-panel">
+                        <div class="panel-header">
+                            <h3>Wellness Guideline Report</h3>
+                            <button id="print-preventive" class="icon-btn" title="Print Guideline" style="display:none;">
+                                <i data-lucide="printer"></i>
+                            </button>
+                        </div>
+                        <div class="output-container" id="preventive-output-container">
+                            <div class="empty-state">
+                                <i data-lucide="file-text" class="empty-icon"></i>
+                                <p>Provide details in the health profile. We will generate a structured schedule covering screen tests, physical habits, nutritional tips, and warning signs.</p>
+                            </div>
+                            <div class="loading-state" style="display: none;">
+                                <div class="spinner"></div>
+                                <p>VaishnaviAI is compiling clinical registries and demographic guidelines... Please wait.</p>
+                            </div>
+                            <div class="results-markdown markdown-body" id="preventive-results" style="display: none;">
+                                <!-- AI markdown response renders here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Interactive Quiz Section -->
+            <section id="quiz-section" class="scroll-section">
+                <div class="view-header">
+                    <h1>Interactive Health Quiz</h1>
+                    <p class="view-subtitle">Select a topic to test your knowledge. All quizzes are dynamically created in real-time by GenAI!</p>
+                </div>
+
+                <div class="quiz-layout">
+                    <!-- Topics Selection Container -->
+                    <div id="quiz-setup" class="quiz-setup-container">
+                        <h3>Choose a Health Topic</h3>
+                        <div class="quiz-topics-grid">
+                            <div class="topic-card active" data-topic="Nutrition & Cardiovascular Health">
+                                <i data-lucide="heart" class="topic-icon"></i>
+                                <h4>Nutrition & Heart Health</h4>
+                                <p>Cholesterol levels, sodium intake, heart-healthy lipids, and fibers.</p>
+                            </div>
+                            <div class="topic-card" data-topic="Sleep Hygiene & Mental Wellness">
+                                <i data-lucide="moon" class="topic-icon"></i>
+                                <h4>Sleep & Stress Management</h4>
+                                <p>Circadian rhythm, cortisol regulators, and sleep architecture.</p>
+                            </div>
+                            <div class="topic-card" data-topic="Physical Fitness & Exercise Physiology">
+                                <i data-lucide="dumbbell" class="topic-icon"></i>
+                                <h4>Fitness & Exercise Physiology</h4>
+                                <p>Aerobic vs anaerobic, VO2 max principles, and muscle recovery.</p>
+                            </div>
+                            <div class="topic-card" data-topic="Immunization & Preventive Screenings">
+                                <i data-lucide="syringe" class="topic-icon"></i>
+                                <h4>Vaccination & Clinical Screenings</h4>
+                                <p>Immunizations, annual blood tests, screenings, and vital checks.</p>
+                            </div>
+                        </div>
+
+                        <button id="start-quiz-btn" class="primary-btn wide">
+                            <i data-lucide="play-circle"></i>
+                            <span>Generate Quiz & Start</span>
+                        </button>
+                    </div>
+
+                    <!-- Active Quiz Container -->
+                    <div id="quiz-play" class="quiz-play-container" style="display: none;">
+                        <div class="quiz-progress-bar">
+                            <div class="progress-fill" id="quiz-progress-fill" style="width: 33%;"></div>
+                        </div>
+                        
+                        <div class="quiz-header-status">
+                            <span class="question-tracker" id="question-tracker">Question 1 of 3</span>
+                            <span class="score-tracker" id="score-tracker">Score: 0/3</span>
+                        </div>
+
+                        <div class="question-box">
+                            <h3 id="quiz-question-text">Loading question text...</h3>
+                            
+                            <div class="options-list" id="quiz-options-list">
+                                <!-- Dynamically populated option buttons -->
+                            </div>
+                        </div>
+
+                        <div class="quiz-feedback-box" id="quiz-feedback-box" style="display: none;">
+                            <div class="feedback-indicator">
+                                <i id="feedback-icon" data-lucide="check-circle-2"></i>
+                                <span id="feedback-title">Correct!</span>
+                            </div>
+                            <p id="feedback-explanation">Explanation text goes here...</p>
+                            <button id="next-question-btn" class="primary-btn">
+                                <span>Next Question</span>
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Score Summary Screen -->
+                    <div id="quiz-summary" class="quiz-summary-container" style="display: none;">
+                        <div class="summary-circle">
+                            <i data-lucide="award" class="summary-award-icon"></i>
+                            <span id="final-score-text">3/3</span>
+                        </div>
+                        <h2>Well Done!</h2>
+                        <p id="summary-msg">You have successfully completed the health education quiz. Keep learning to make informed lifestyle choices!</p>
+                        
+                        <button id="restart-quiz-btn" class="primary-btn">
+                            <i data-lucide="refresh-cw"></i>
+                            <span>Take Another Quiz</span>
+                        </button>
+                    </div>
+
+                    <!-- Quiz Loading state -->
+                    <div id="quiz-loading" class="quiz-loading-container" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>VaishnaviAI is generating dynamic, educational questions on <strong id="quiz-loading-topic">Topic</strong>... Please wait.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Red Flag Emergency Alert Modal -->
+    <div class="modal-overlay" id="emergency-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <i data-lucide="alert-octagon" class="modal-emergency-icon"></i>
+                <h2>Critical Warning: Potential Emergency Detected</h2>
+            </div>
+            <div class="modal-body">
+                <p>The system detected keywords related to serious, potentially life-threatening medical conditions (such as chest pain, stroke signs, breathing difficulties, severe bleeding, or anaphylaxis).</p>
+                <p class="modal-alert-emphasis"><strong>PLEASE ACT IMMEDIATELY:</strong> Do not continue seeking information from this or any other AI tool. Call your local emergency helpline (e.g., 911 or your local equivalent) or go to the nearest emergency room immediately.</p>
+                <p class="modal-warning-footnote">AI assistants cannot diagnose medical conditions, and delays in emergency care can lead to severe health risks.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="emergency-dismiss-btn" id="dismiss-emergency-modal">I understand, close warning</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lucide Icon initialization -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <!-- Custom App Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
